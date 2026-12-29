@@ -47,6 +47,24 @@
   }
 }
 
+/* Nueva pestana con los colores del tema. Si el tema no da colores para esta
+   pagina, se usan los normales y el color de acento de acento.css */
+@-moz-document url-prefix("about:newtab"), url-prefix("about:home") {
+  /* Lapiz y boton +: color de resaltado del tema o, si no tiene, un tono
+     mas vivo de su fondo */
+  :root[style*="--newtab-background-color:"] {
+    --acento: oklch(from var(--newtab-background-color) 0.62 min(c * 6, 0.15) h);
+  }
+  :root[style*="--newtab-background-color:"][style*="--lwt-sidebar-highlight-background-color:"] {
+    --acento: rgb(from var(--lwt-sidebar-highlight-background-color) r g b);
+  }
+  /* Fondo de los accesos: si el tema no define uno para tarjetas, su fondo
+     un poco mas claro (temas oscuros) o mas oscuro (temas claros) */
+  :root[style*="--newtab-background-color:"]:not([style*="--newtab-background-card:"]) {
+    --newtab-background-card: color-mix(in srgb, var(--newtab-background-color) 88%, contrast-color(var(--newtab-background-color))) !important;
+  }
+}
+
 /* Ajustes: quitar "Cuenta y sincronizacion" y "Contrasenas y autocompletado",
    y el corrector ortografico */
 @-moz-document url-prefix("about:preferences"), url-prefix("about:settings") {

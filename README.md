@@ -87,7 +87,7 @@ Borrar una línea de `user.js` no devuelve la opción a su valor de fábrica. De
 ./instalar.sh --color '#00acff'
 ```
 
-Cambia el lápiz y el botón **+** de la nueva pestaña, los botones principales, los enlaces de las páginas internas y los bordes de selección. El icono de encima se vuelve blanco o negro, según cuál se lea mejor.
+Cambia los botones principales, los enlaces de las páginas internas y los bordes de selección. El icono de encima se vuelve blanco o negro, según cuál se lea mejor.
 
 | Color | Valor |
 |---|---|
@@ -97,7 +97,18 @@ Cambia el lápiz y el botón **+** de la nueva pestaña, los botones principales
 | Naranja | `#ff8a3d` |
 | Rosa | `#ff5c8a` |
 
-Las webs no pueden ver el color elegido.
+En la nueva pestaña solo se usa si el tema no define sus propios colores (ver abajo). Las webs no pueden ver el color elegido.
+
+### Nueva pestaña con los colores del tema
+
+Con un tema instalado, la nueva pestaña se adapta a él y cambia al cambiar de tema:
+
+| Elemento | Color |
+|---|---|
+| Fondo de los accesos directos | El de las tarjetas del tema. Si no lo define, su fondo un poco más claro o más oscuro |
+| Lápiz y botón **+** | El de resaltado del tema. Si no lo define, un tono más vivo de su fondo |
+
+Si el tema no da colores para esta página, como el predeterminado, se usa el color de acento. Para usar siempre el acento, borra el bloque «Nueva pestana con los colores del tema» de `userContent.css`.
 
 ### Bordes redondeados del contenido
 
