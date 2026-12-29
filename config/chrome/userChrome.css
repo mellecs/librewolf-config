@@ -33,14 +33,14 @@
     #navigator-toolbox { z-index: 5 !important; }
     #sidebar-container {
       anchor-name: --barra-lateral;
-      padding-bottom: 40px !important;
+      padding-bottom: calc(40px + var(--subir-iconos, 0px)) !important;
     }
     #downloads-button,
     #ublock0_raymondhill_net-browser-action {
       position: fixed !important;
       position-anchor: --barra-lateral;
       inset: auto;
-      bottom: calc(anchor(bottom) + 4px) !important;
+      bottom: calc(anchor(bottom) + 4px + var(--subir-iconos, 0px)) !important;
       margin: 0 !important;
       z-index: 10;
     }
@@ -49,14 +49,14 @@
   }
 
   :root:not([inDOMFullscreen], [customizing]):has(#sidebar-container:not([hidden], [sidebar-launcher-expanded])) {
-    #sidebar-container { padding-bottom: 76px !important; }
+    #sidebar-container { padding-bottom: calc(76px + var(--subir-iconos, 0px)) !important; }
     #downloads-button,
     #ublock0_raymondhill_net-browser-action {
       left: anchor(left) !important;
       right: anchor(right) !important;
       justify-self: center;
     }
-    #ublock0_raymondhill_net-browser-action { bottom: calc(anchor(bottom) + 40px) !important; }
+    #ublock0_raymondhill_net-browser-action { bottom: calc(anchor(bottom) + 40px + var(--subir-iconos, 0px)) !important; }
   }
 }
 
@@ -117,6 +117,9 @@
    Opcion en about:config: config.contenido.redondeado */
 @media -moz-pref("config.contenido.redondeado") {
   :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]) {
+    /* mismo margen inferior que el contenido: descargas y uBlock quedan alineados */
+    --subir-iconos: 8px;
+
     #tabbrowser-tabbox {
       padding: 0 8px 8px !important;
     }
