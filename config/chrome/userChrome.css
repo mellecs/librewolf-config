@@ -1,0 +1,141 @@
+@import url("acento.css");
+
+/* Texto centrado en la barra de direcciones */
+#urlbar-input {
+  text-align: center !important;
+}
+
+/* Ocultar los marcadores de la interfaz (no se borra ninguno) */
+#star-button-box,
+#PersonalToolbar,
+#bookmarksMenu,
+#bookmarks-menu-button,
+#appMenu-bookmarks-button,
+#appMenu-library-bookmarks-button,
+#library-bookmarks-menu,
+#sidebar-switcher-bookmarks,
+#context-bookmarkpage,
+#context-bookmarklink,
+#context-bookmarkframe,
+#context_bookmarkTab,
+#context_bookmarkSelectedTabs,
+#toolbar-context-bookmarkSelectedTab,
+#toolbar-context-bookmarkSelectedTabs {
+  display: none !important;
+}
+
+/* Pestanas verticales: descargas abajo a la izquierda y uBlock Origin abajo
+   a la derecha de la barra lateral. Contraida: uno encima del otro.
+   Si la barra esta oculta, los iconos tambien se ocultan. */
+@media -moz-pref("sidebar.verticalTabs") {
+  :root:not([inDOMFullscreen], [customizing]):has(#sidebar-container:not([hidden])) {
+    /* por encima de la barra lateral, para que los botones reciban clics */
+    #navigator-toolbox { z-index: 5 !important; }
+    #sidebar-container {
+      anchor-name: --barra-lateral;
+      padding-bottom: 40px !important;
+    }
+    #downloads-button,
+    #ublock0_raymondhill_net-browser-action {
+      position: fixed !important;
+      position-anchor: --barra-lateral;
+      inset: auto;
+      bottom: calc(anchor(bottom) + 4px) !important;
+      margin: 0 !important;
+      z-index: 10;
+    }
+    #downloads-button { left: calc(anchor(left) + 6px) !important; }
+    #ublock0_raymondhill_net-browser-action { right: calc(anchor(right) + 6px) !important; }
+  }
+
+  :root:not([inDOMFullscreen], [customizing]):has(#sidebar-container:not([hidden], [sidebar-launcher-expanded])) {
+    #sidebar-container { padding-bottom: 76px !important; }
+    #downloads-button,
+    #ublock0_raymondhill_net-browser-action {
+      left: anchor(left) !important;
+      right: anchor(right) !important;
+      justify-self: center;
+    }
+    #ublock0_raymondhill_net-browser-action { bottom: calc(anchor(bottom) + 40px) !important; }
+  }
+}
+
+/* Quitar el boton de ajustes de la barra lateral */
+.buttons-wrapper:has(moz-button[view]:not([view="viewCustomizeSidebar"])) moz-button[view="viewCustomizeSidebar"] {
+  display: none !important;
+}
+/* Sin otras herramientas: ocultar toda la zona sin dejar hueco. Se conserva
+   su ancho, porque es lo que da anchura a la barra contraida. */
+.buttons-wrapper:not(:has(moz-button[view]:not([view="viewCustomizeSidebar"]))) {
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+.wrapper:not(:has(moz-button[view]:not([view="viewCustomizeSidebar"]))) > #sidebar-tools-and-extensions-splitter {
+  display: none !important;
+}
+
+/* Modo Nova: formas antiguas (menos circulares) en pestanas, botones y barra
+   de direcciones. Son los valores que usa LibreWolf con Nova desactivado. */
+@media -moz-pref("browser.nova.enabled") {
+  :root {
+    --tab-border-radius: 8px !important;
+    --button-border-radius: 8px !important;
+    --toolbarbutton-border-radius: 8px !important;
+    --urlbar-border-radius: 8px !important;
+    --urlbarview-border-radius: 10px !important;
+    /* recuadro "LibreWolf" e iconos dentro de la barra de direcciones */
+    --urlbar-inner-border-radius: 7px !important;
+  }
+}
+
+/* Pestanas verticales con la barra lateral oculta: ocultar descargas y uBlock */
+@media -moz-pref("sidebar.verticalTabs") {
+  :root:not([customizing]):has(#sidebar-container[hidden]) :is(#downloads-button, #ublock0_raymondhill_net-browser-action) {
+    display: none !important;
+  }
+}
+
+/* Quitar contrasenas y cuenta del menu principal */
+#appMenu-passwords-button,
+#appMenu-fxa-status2,
+#appMenu-fxa-separator,
+#fxa-toolbar-menu-button {
+  display: none !important;
+}
+
+/* Quitar el corrector ortografico del menu contextual */
+#spell-separator,
+#spell-check-enabled,
+#spell-add-dictionaries-main,
+#spell-dictionaries {
+  display: none !important;
+}
+
+/* Bordes redondeados alrededor de todo el contenido.
+   Opcion en about:config: config.contenido.redondeado */
+@media -moz-pref("config.contenido.redondeado") {
+  :root:not([inDOMFullscreen], [fullscreenNavToolboxHidden]) {
+    #tabbrowser-tabbox {
+      padding: 0 8px 8px !important;
+    }
+    #tabbrowser-tabbox:is([sidebar-shown], [sidebar-panel-open]):not([sidebar-positionend]) {
+      padding-inline-start: 0 !important;
+    }
+    #tabbrowser-tabbox[sidebar-positionend]:is([sidebar-shown], [sidebar-panel-open]) {
+      padding-inline-end: 0 !important;
+    }
+    #tabbrowser-tabpanels {
+      background: transparent !important;
+    }
+    #tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer {
+      border: 1px solid var(--chrome-content-separator-color) !important;
+      border-radius: 12px !important;
+      overflow: clip !important;
+    }
+    #tabbrowser-tabpanels > :not(.split-view-panel) .dialogOverlay[topmost="true"] {
+      border-radius: 11px !important;
+    }
+  }
+}

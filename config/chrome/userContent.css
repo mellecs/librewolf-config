@@ -1,0 +1,69 @@
+@charset "UTF-8";
+@import url("acento.css");
+
+/* Nueva pestana: ocultar el nombre de los accesos directos */
+@-moz-document url-prefix("about:newtab"), url-prefix("about:home") {
+  .top-sites-list .top-site-outer .title {
+    display: none !important;
+  }
+
+  /* Accesos directos centrados en vertical (si no hay buscador en la pagina) */
+  .nova-enabled.container:not(:has(> .search-wrapper)) {
+    min-height: 100vh !important;
+    box-sizing: border-box !important;
+    grid-template-rows: minmax(min-content, 1fr) !important;
+  }
+  .nova-enabled.container:not(:has(> .search-wrapper)) .content {
+    grid-row: 1 / -1 !important;
+    align-self: center !important;
+  }
+  .nova-outer-wrapper:not(:has(> .container > .search-wrapper)) {
+    padding-block-start: 0 !important;
+  }
+  /* Quitar el espacio reservado para los nombres, que descentraba la fila */
+  .top-sites-list .top-site-outer {
+    margin-block-end: 0 !important;
+    min-height: 0 !important;
+  }
+
+  /* Mostrar solo los accesos fijados, no los sugeridos por el historial */
+  .top-sites-list .top-site-outer:not(.add-button-tile, :has(.title.pinned)) {
+    display: none !important;
+  }
+
+  /* Sin efecto al pasar el raton: ni crece, ni cambia de fondo o sombra */
+  .top-sites-list .top-site-outer:is(.active, :has(.top-site-inner:hover)) {
+    background: none !important;
+  }
+  .top-sites-list .top-site-outer .tile {
+    width: calc(var(--size-item-large) * 2) !important;
+    height: calc(var(--size-item-large) * 2) !important;
+    background-color: var(--newtab-background-card) !important;
+    box-shadow: var(--card-box-shadow) !important;
+    transition: none !important;
+  }
+  .top-sites-list .top-site-outer .icon-pin-small {
+    display: none !important;
+  }
+}
+
+/* Ajustes: quitar "Cuenta y sincronizacion" y "Contrasenas y autocompletado",
+   y el corrector ortografico */
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings") {
+  #category-sync,
+  #category-passwords-autofill,
+  [data-category="paneSync"],
+  [data-category="panePasswordsAutofill"],
+  setting-group[groupid="spellCheck"] {
+    display: none !important;
+  }
+  /* Los ajustes se abren en "Cuenta": en su lugar, mostrar una indicacion */
+  #mainPrefPane:has(> [data-category="paneSync"]:not([hidden])):not(:has(> [data-category]:not([hidden], [data-category="paneSync"])))::before {
+    content: "Elige una sección en el menú de la izquierda";
+    display: block;
+    margin-top: 30vh;
+    text-align: center;
+    font-size: 1.2em;
+    opacity: 0.7;
+  }
+}

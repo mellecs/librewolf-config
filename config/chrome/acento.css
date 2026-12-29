@@ -1,0 +1,17 @@
+/* COLOR DE ACENTO: cambia solo el valor de --acento y reinicia LibreWolf.
+   Tambien puedes usar:  ./instalar.sh --color '#00acff'
+   Ejemplos: #b89cff lila (Nova) · #00acff azul LibreWolf · #3ddc84 verde
+             #ff8a3d naranja · #ff5c8a rosa */
+@-moz-document url-prefix("about:"), url-prefix("chrome:") {
+  :root {
+    --acento: #b89cff;
+
+    --color-accent-primary: var(--acento) !important;
+    --color-accent-primary-hover: color-mix(in srgb, var(--acento) 80%, white) !important;
+    --color-accent-primary-active: color-mix(in srgb, var(--acento) 80%, black) !important;
+    /* icono o texto sobre el acento: blanco o negro, el que mejor se lea */
+    --button-text-color-primary: contrast-color(var(--acento)) !important;
+    --button-text-color-primary-hover: contrast-color(var(--acento)) !important;
+    --button-text-color-primary-active: contrast-color(var(--acento)) !important;
+  }
+}
