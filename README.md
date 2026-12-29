@@ -171,6 +171,7 @@ Los atajos se pueden cambiar en `about:keyboard`, aunque al reinstalar vuelven a
 | `sidebar.visibility` | `hide-sidebar` | `Ctrl+S` la oculta entera. Con `always-show` solo se contrae, y con `expand-on-hover` se expande al pasar el ratón |
 | `sidebar.main.tools` | vacío | Herramientas de la barra, por ejemplo `history` |
 | `browser.newtabpage.activity-stream.feeds.topsites` | `true` | Muestra los accesos directos |
+| `browser.newtabpage.activity-stream.topSitesRows` | `3` | Filas de accesos, hasta 24. Con `4`, el botón **+** puede desaparecer cuando el historial las llena |
 | `browser.newtabpage.activity-stream.showSearch` | `false` | Buscador en la nueva pestaña. Si se activa, los accesos dejan de centrarse |
 | `browser.newtabpage.activity-stream.hideLogo` | `true` | Oculta el logo |
 

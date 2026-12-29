@@ -62,6 +62,8 @@ user_pref("layout.spellcheckDefault", 0);
 user_pref("sidebar.verticalTabs", true);
 user_pref("sidebar.main.tools", "");
 user_pref("browser.newtabpage.activity-stream.feeds.topsites", true);
+// 3 filas: con 4 (el maximo), LibreWolf quita el boton + si el historial las llena
+user_pref("browser.newtabpage.activity-stream.topSitesRows", 3);
 user_pref("browser.newtabpage.activity-stream.showSearch", false);
 user_pref("browser.newtabpage.activity-stream.hideLogo", true);
 

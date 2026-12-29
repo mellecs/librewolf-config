@@ -31,6 +31,25 @@
     display: none !important;
   }
 
+  /* Boton + siempre visible. Las webs del historial, aunque ocultas, ocupan
+     hueco: con la fila llena, el boton va dentro del ultimo acceso */
+  .top-sites-list .top-site-outer:is(.add-button-tile, :has(.title.pinned), :has(.add-button-hidden)) {
+    display: block !important;
+  }
+  .top-sites-list .add-button-hidden {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .top-sites-list .top-site-outer:has(.add-button-hidden):not(:has(.title.pinned)) {
+    min-height: var(--col-width) !important;
+  }
+  .top-sites-list .top-site-outer:has(.add-button-hidden):not(:has(.title.pinned)) > :not(.add-button-hidden) {
+    display: none !important;
+  }
+  .top-sites-list .top-site-outer:not(:has(.title.pinned)) > .add-button-hidden {
+    inset-inline-start: 0 !important;
+  }
+
   /* Sin efecto al pasar el raton: ni crece, ni cambia de fondo o sombra */
   .top-sites-list .top-site-outer:is(.active, :has(.top-site-inner:hover)) {
     background: none !important;
